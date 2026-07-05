@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# local config, copied from config.example.yaml
+config.yaml
+
+# runtime artifacts (created by the ingest pipeline, not source)
+*.db
+*.db-wal
+*.db-shm
+drain_state/

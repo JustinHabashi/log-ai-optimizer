@@ -1,0 +1,19 @@
+# Copy to config.yaml and edit paths before running:
+#   log-ai-optimizer ingest config.yaml   # tail + mine + store (run continuously)
+#   log-ai-optimizer serve config.yaml    # MCP query server for Claude (stdio)
+
+sources:
+  - /var/log/app/service.log
+  - /var/log/app/worker.log
+
+db_path: logs.db
+drain_state_dir: drain_state
+
+poll_interval_seconds: 0.5
+flush_interval_seconds: 1.0
+flush_batch_size: 100
+
+sampling:
+  sample_params_cap: 5
+  occurrences_enabled: true
+  occurrences_cap_per_template: 200
